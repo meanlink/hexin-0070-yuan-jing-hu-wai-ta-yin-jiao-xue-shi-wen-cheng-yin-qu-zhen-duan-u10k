@@ -32,3 +32,25 @@ class Patches(Body):
 class DryProbe(Body):
     cell: int = Field(ge=0,le=8)
     verified_tone: Tone
+
+
+class ClassClaimInput(BaseModel):
+    """Teacher's circle-and-claim request.
+
+    The workflow is driven by the narrative rather than one rigid wire shape:
+    the class can be named by code, or the nine circled rubbings by session id
+    or folio.  Unknown/alias fields are retained and normalised by the service
+    so callers may use the project's English names or the story's Chinese
+    vocabulary.
+    """
+
+    model_config = ConfigDict(extra="allow", allow_inf_nan=False, str_strip_whitespace=True)
+
+    class_code: str | None = Field(default=None, max_length=80)
+    claim_key: str | None = Field(default=None, max_length=160)
+    session_ids: list[int] | None = None
+    folios: list[str] | None = None
+    reach_side: str | None = Field(default=None, max_length=24)
+    orientation: int | str | float | None = None
+    mounting: dict | None = None
+

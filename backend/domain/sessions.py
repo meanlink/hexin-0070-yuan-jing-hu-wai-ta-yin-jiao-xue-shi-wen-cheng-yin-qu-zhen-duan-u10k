@@ -21,4 +21,5 @@ def open_sheet(conn,body,actor):
 def detail(conn,key):
     return {**get(conn,key),"rounds":conn.execute("SELECT id,coverage FROM rubbing_rounds WHERE session_id=%s ORDER BY id",
                                                 (key,)).fetchall(),
-            "signed":conn.execute("SELECT * FROM signed_rubbings WHERE session_id=%s",(key,)).fetchone()}
+            "signed":conn.execute("SELECT * FROM signed_rubbings WHERE session_id=%s",(key,)).fetchone(),
+            "claim":conn.execute("SELECT * FROM probe_claim_items WHERE session_id=%s",(key,)).fetchone()}
